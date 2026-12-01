@@ -26,6 +26,11 @@ docker compose up -d --build
 docker compose ps
 ```
 
+Nếu lệnh báo không kết nối được Docker API hoặc `dockerDesktopLinuxEngine`,
+mở Docker Desktop, đợi engine khởi động xong, rồi chạy `docker info` để xác nhận
+phần Server đã sẵn sàng. Cấu hình hiện tại dành cho Linux containers. Nếu
+`docker info` vẫn lỗi, Docker Engine chưa chạy nên Compose chưa thể bắt đầu build.
+
 Truy cập **http://127.0.0.1:8080**, đăng nhập **admin / BlueMoon@123**. Lần build đầu cần Internet để tải image và thư viện. MySQL được kiểm tra sẵn sàng trước khi ứng dụng khởi động. Dữ liệu MySQL lưu trong volume `mysql_data`; cổng MySQL chỉ dùng trong mạng nội bộ Compose.
 
 Nếu bản Java đang chạy chiếm cổng 8080, giữ nguyên bản đó và chạy Docker ở cổng khác:
@@ -164,6 +169,3 @@ run-frontend.bat  Chạy riêng giao diện phát triển tại cổng 5173
 ```
 
 Nếu cổng 8080/5173 đã được dùng, dừng phiên ứng dụng cũ trước khi chạy lại. Nếu quên mật khẩu sau khi đổi, không xóa dữ liệu để thử lại; giữ bản sao dữ liệu và xử lý khôi phục tài khoản riêng.
-
-#   b l u e _ m o o n  
- 
