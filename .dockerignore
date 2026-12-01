@@ -1,0 +1,16 @@
+.git
+.codex
+.agents
+**/node_modules
+**/target
+**/data
+**/dist
+**/*.log
+**/*.pid
+**/*.mv.db
+**/*.trace.db
+**/.env
+**/.env.*
+!.env.example
+output
+tmp
