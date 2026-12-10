@@ -1,0 +1,21 @@
+flowchart TD
+  start((" ")) --> A1
+  subgraph L1["Ban quản trị"]
+    A1["Bấm Thêm khoản thu"]
+    A2["Điền tên, loại, cách tính, đơn giá rồi bấm Lưu"]
+    A4["Thấy khoản thu mới trong bảng"]
+  end
+  subgraph L2["Giao diện (React)"]
+    G1["Mở hộp thoại biểu mẫu sinh từ cấu hình fields.fees"]
+    G2["Gửi POST /api/records/fees"]
+    G3["Nhận lỗi 400, hiện thông báo của máy chủ"]
+    G4["Đóng hộp thoại, tải lại danh sách"]
+  end
+  subgraph L3["Máy chủ (Spring Boot)"]
+    M1["Kiểm tra đăng nhập, độ dài dữ liệu; lấy khóa toàn cục"]
+    D1{"Dữ liệu hợp lệ?"}
+    M2["Lưu vào bảng records (kind = fees)"]
+  end
+  A1 --> G1 --> A2 --> G2 --> M1 --> D1
+  D1 -- sai --> G3 -- sửa rồi gửi lại --> A2
+  D1 -- hợp lệ --> M2 --> G4 --> A4 --> fin(((" ")))

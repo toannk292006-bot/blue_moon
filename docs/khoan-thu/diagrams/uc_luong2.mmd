@@ -1,0 +1,23 @@
+flowchart LR
+  BQT["Ban quản trị"]
+  CT["Công ty điện, nước, internet"]
+  subgraph HT["Hệ thống quản lý thu phí BlueMoon"]
+    UC1(["Thêm khoản thu"])
+    UC2(["Sửa khoản thu"])
+    UC3(["Xóa khoản thu chưa dùng"])
+    UC4(["Lập phiếu thu theo kỳ"])
+    V(["Kiểm tra dữ liệu khoản thu"])
+    C(["Tính tiền theo cách tính"])
+    S(["Bỏ qua phiếu đã có trong kỳ"])
+    M(["Nhập số tiền thu hộ"])
+  end
+  BQT --- UC1
+  BQT --- UC2
+  BQT --- UC3
+  BQT --- UC4
+  UC1 -.->|include| V
+  UC2 -.->|include| V
+  UC4 -.->|include| C
+  UC4 -.->|include| S
+  M -.->|extend| UC4
+  CT --- M
